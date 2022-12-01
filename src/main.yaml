@@ -1,0 +1,38 @@
+$schema: Dialog
+
+对话:
+  标题: Pandas 初步
+
+  人物列表:
+    - 姓名: 吴枫  #第一个人物昵称
+      地址: https://res.pandateacher.com/QKNAE4A61668520897794.jpg
+                #图片可以通过上方工具栏的图片功能上传
+  内容:
+    - 发言:
+        谁: 吴枫
+        说:
+          - 同学你好！我是吴枫。
+          - Python，数据分析。Python，数据分析。Python，数据分析——这两者好像总是被放到一起。
+          - 事实也确实如此：Python并不专门为数据分析设计，但却是目前最为流行的数据分析工具之一。也许这正是你在这里的原因：也许你就是因为想要知道怎么使用 Python 进行数据分析。
+          - 不用担心！我现在就带领你开始学习 pandas 。pandas 是 Python 目前最为知名的数据分析库，如果你听说过 Python 可以用于数据分析，那么你也许也听说过 pandas 的大名。
+          - 那么首先，我们先来在电脑上安装 pandas。
+
+    - 大纲:
+        标题: 安装 pandas
+        等级: 1
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 既然到了这里，那么我就假设你的电脑上已经安装好 Python 了。
+          - 网上的教程大多都在通过使用 Anaconda 安装 JupyterLab 来间接安装 pandas，但是这次我们会直接从 PyPI 获取 pandas。（如果这些名字感觉看的一头雾水，不用担心，只要你的电脑上装好了 Python 就可以）
+          - PyPI 是 Python 官方的一个在线仓库，绝大多数 Python 相关的库和软件包都可以通过 PyPI 获取。
+          - 在终端下执行命令：`python3 -m pip install pandas`。你应该能够看到类似这样的输出结果：
+    - 图片:
+        地址: https://static.cleword.cn/uploads/ab5fa961/pNF0Z22TCw43xwv2g2vW-.webp.png
+    - 发言:
+        谁: 吴枫
+        说:
+          - 上面出现 Successfully installed pandas-1.5.2 之类的字样，说明 pandas 已经安装成功。我们可以开始使用了！
+          - 那么现在开始进行这次课程的第一个练习：在 Python 程序中加载 pandas。
+    
