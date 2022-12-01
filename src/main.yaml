@@ -36,3 +36,7 @@ $schema: Dialog
           - 上面出现 Successfully installed pandas-1.5.2 之类的字样，说明 pandas 已经安装成功。我们可以开始使用了！
           - 那么现在开始进行这次课程的第一个练习：在 Python 程序中加载 pandas。
     
+    - 沙盒:
+        代码: |
+          # 这里应该填什么？
+          import ____
