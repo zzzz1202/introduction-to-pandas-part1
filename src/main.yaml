@@ -70,7 +70,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - CSV 全称是 comma-separated values，直译过来就是「逗号分隔数值」的意思。简单来说，它是一种文本文件（你可以用任何文本编辑器编辑，包括记事本），文件中的一行对应 Excel 中的一行，用逗号分隔的每一个
+          - CSV 全称是 comma-separated values，直译过来就是「逗号分隔数值」的意思。简单来说，它是一种文本文件（你可以用任何文本编辑器编辑，包括记事本），文件中的一行对应 Excel 中的一行，一行以内每一个用逗号分隔的部分对应 Excel 中的一个单元格。
     - (goto): explain_csv_end
 
     - (label): do_not_explain_csv
