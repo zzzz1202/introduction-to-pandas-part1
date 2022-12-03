@@ -58,7 +58,7 @@ $schema: Dialog
         选项:
           - CSV 文件是什么？
           - 我知道那是什么，你不用解释了。
-    - 匹配：
+    - 匹配:
         - 模式: CSV 文件是什么？
           内容:
             - (goto): explain_csv
@@ -67,16 +67,22 @@ $schema: Dialog
             - (goto): do_not_explain_csv
 
     - (label): explain_csv
+    - 发言:
+        谁: 吴枫
+        说:
+          - CSV 全称是 comma-separated values，直译过来就是「逗号分隔数值」的意思。简单来说，它是一种文本文件（你可以用任何文本编辑器编辑，包括记事本），文件中的一行对应 Excel 中的一行，用逗号分隔的每一个
+    - (goto): explain_csv_end
 
     - (label): do_not_explain_csv
     - 发言:
         谁: 吴枫
         说:
-          - 噢，是吗？……好吧
+          - 噢，是吗？……好吧。
 
     - (label): explain_csv_end
         
-    - 
-    
-        
+    - 发言:
+        谁: 吴枫
+        说:
+          - 由于这两种文件格式非常常见，pandas 里面内置了读取这两种文件的函数。
       
