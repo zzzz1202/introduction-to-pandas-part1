@@ -47,7 +47,7 @@ $schema: Dialog
           - 没错，加载 pandas 只需要 `import pandas` 就可以了。当然，大部分人会用形如 `import pandas as pd` 这样的写法；这是为了简短：通过使用 `as`，程序之后就可以直接用 `pd` 指代 `pandas` 了。
 
     - 大纲:
-        标题: 在 Python 中使用数据
+        标题: 运用 pandas 加载数据到 Python
         等级: 2
     - 发言:
         谁: 吴枫
@@ -83,5 +83,367 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 由于这两种文件格式非常常见，pandas 里面内置了读取这两种文件的函数 `read_csv()` 。
-      和 `read_excel()`。
+          - "由于这两种文件格式非常常见，pandas 里面内置了读取这两种文件的函数 `read_csv()` 。
+      和 `read_excel()`。这两个函数最简单的调用形式，就是 `read_csv(文件名)` `read_excel(文件名)`。"
+          - 那么，现在就请你自己动手试一下如何加载数据文件吧。
+    
+    - 沙盒:
+        # TODO: 加预置文件
+        代码: |
+          import pandas as pd
+
+          # 请在下面把代码补充完整
+          unicorns = pd.____(____)
+          print(unicorns)
+          print(type(unicorns))
+
+
+
+    - 大纲:
+        标题: 数据在 pandas 中的表示
+        等级: 2
+    - 发言:
+        谁: 吴枫
+        说:
+          - 在上一节，我们学习了如何编写程序把数据加载到 Python 里；在程序的最后我们输出了加载进 Python 的数据的类型，得到的结果是：这是一个 `pandas.core.frame.DataFrame` 的实例。
+          - "`DataFrame` 是 pandas 内部用来表示表格的类，主要是用来表示二维表格。当然，三维及以上的表格也是支持的，但是那些操作起来稍微复杂一点，这节课暂时不会讲。"
+          - 但是有时我们需要分析的数据并不一定来自某个 Python 外部的文件；也许我们在进行数据分析之前，就已经在程序内部拿到了需要的数据。这个时候，我们可以直接调用 `DataFrame` 类的构造器，直接构造出一个表来。简单点说：
+
+          - |
+            + 构造用的值需要是一个字典或者列表。
+            + 如果这个值是一个字典，那么字典内的一项对应表中的一**列**，列的名字就是对应的键的值；
+            + 如果这个值是一个列表，那么列表内的一项对应表中的一**行**，列的名字是从 0 开始的数字。
+    
+    - 沙盒:
+        # TODO: 加预置文件
+        代码: |
+          import pandas as pd
+
+          my_2darray_value = [[1, 1, 1], [2, 1, 2], [3, 2, 6], [4, 3, 24], [5, 5, 120], [6, 8, 720]]
+          # 注意：我们一般直接用 pd.DataFrame；这跟使用“全称” pd.core.frame.DataFrame 是一样的。
+          print(pd.DataFrame(my_2darray_value))
+
+          my_dict_value = {
+              'n': [1, 2, 3, 4, 5, 6],
+              'fibonacci': [1, 1, 2, 3, 5, 8],
+              'factorial': [1, 2, 6, 24, 120, 720]
+          }
+          print(pd.DataFrame(my_dict_value))
+
+          # 注意二者的输出中列的名字的差别。
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 那么，为了加深印象，接下来是一个简单的习题。
+    - 问卷:
+        标题: |
+          下面的 DataFrame 可以通过什么方式构造出来？
+          ```
+                0  1
+          0    1  2
+          1    3  4
+          2    5  6
+          ```
+        类型: 多选
+        选项:
+          - 标记: A
+            内容: "pd.DataFrame({0: [1,3,5], 1: [2,4,6]})"
+          - 标记: B
+            内容: "pd.DataFrame([[1, 2], [3, 4], [5, 6]])"
+          - 标记: C
+            内容: "pd.DataFrame([[1, 3, 5], [2, 4, 6]])"
+          - 标记: D
+            内容: "pd.DataFrame({0: [1, 2], 1: [3, 4], 2: [5, 6]})"
+        答案: [A,B]
+        解析: |
+          C 和 D 都会构造出一个 2 行 3 列的 DataFrame，与题目的要求不符。
+
+    - 发言:
+        谁: 吴枫
+        说:
+        - 我们可以通过列的名字去抽取某个 `DataFrame` 里的任意一列，就像这样：
+
+    - 沙盒:
+        # TODO: 加预置文件
+        代码: |
+          import pandas as pd
+          unicorns = pd.read_csv('unicorns.csv')
+
+          # 任务：从 unicorns 表中拿出列名为 Company 的列。
+          company_name_list = unicorns['']
+          print(company_name_list)
+          print(type(company_name_list))
+          # 你拿别的列也行，但是最好把变量名也相对应地变一下：要保持良好的代码习惯！
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 在程序的最后，我们输出了我们拿到的列的类型，得到的结果是：这是一个 `pandas.core.series.Series` 的实例。这是 pandas 内部用来表示“一列数据”的类。可以这么想： DataFrame 有点像是一种包含 Series 的字典。
+          - "当然，与 `DataFrame` 相同，我们同样也可以直接构造出一个 `Series`，就像这样："
+    - 沙盒:
+        代码: |
+          import pandas as pd
+
+          my_fib_list = [1, 1, 2, 3, 5, 8, 13, 21]
+          # 注意：跟 DataFrame 一样，我们可以直接使用 pd.Series。
+          my_fib_pdseries = pd.Series(my_fib_list)
+          print(my_fib_pdseries)
+
+          # 注意：跟 DataFrame 一样，我们也可以用字典构造 pd.Series……
+          # 注意这里的输出跟上面的有什么不同，尤其是最左边
+          data_5 = pd.Series({'n': 5, 'fib': 5, 'fac': 120})
+          print(data_5)
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - "你或许在想：只有一个列的 DataFrame 跟一个 Series 有什么不同？这点我们在上面已经演示过了：一个 Series 是一个 Series，而只有一个列的 DataFrame 是一个只包含一个 Series 的字典。有点像是 `{0: [1,2,3]}` 和 `[1,2,3]` 之间的区别。"
+          - 那么接下来，就用一道习题来加深印象。
+
+    - 问卷:
+        标题: |
+          下面列举的调用中有哪些可以得到形如下述的 Series ？
+          ```
+          0    1
+          1    3
+          2    5
+          ```
+        类型: 多选
+        选项:
+          - 标记: A
+            内容: "pd.Series({0: 1, 2: 3, 4: 5})"
+          - 标记: B
+            内容: "pd.Series([1, 3, 5])"
+          - 标记: C
+            内容: "pd.DataFrame([[1], [3], [5]])[0]"
+          - 标记: D
+            内容: "pd.Series({0: 1, 1: 3, 2: 5})"
+        答案: [B,C,D]
+        解析: |
+          A 构造的 Series 标签不对（题目中的标签是 0 1 2， A 的结果是 0 2 4。
+          C 是先构造一个 DataFrame 之后再从中抽取出 Series
+
+    - 大纲:
+        标题: 从 DataFrame 中抽取特定的列
+        等级: 2
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 之前我们已经提到过我们可以使用列的名字去获取单独的列；我们也可以通过列的名字的**列表**去获取**多个列**。运行下面的程序
+
+    - 沙盒:
+        代码: |
+          import pandas as pd
+
+          my_data = {
+              'n': [1,2,3,4,5,6,7,8],
+              'prime': [2, 3, 5, 7, 11, 13, 17, 19],
+              'fibonacci': [1, 1, 2, 3, 5, 8, 13, 21],
+              'factorial': [1, 2, 6, 24, 120, 720, 5040, 40320],
+          }
+          my_dframe = pd.DataFrame(my_data)
+
+          # 输出 n 和 prime。
+          print(my_dframe[['n', 'prime']])
+
+          # 输出 n 和 fibonacci
+          print(my_dframe[['n', 'fibonacci']])
+
+          # 输出 n，factorial 和 fibonacci
+          print(my_dframe[['n', 'factorial', 'fibonacci']])
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 注意：这里的数组 index 本身需要是一个**列表**；像是 `my_dframe['n', 'prime']`（不是列表）或者 `my_dframe[('n', 'prime')]`（没有用列表而是用了元组）都是不行的。
+          - 那么接下来，有一个[]。
+
+    - 沙盒:
+      # TODO: 增添预置文件
+      # 答案：pre_data = unicorns[['Company', 'Industry', 'Last Valuation (Billion $)']]
+        代码: |
+          import pandas as pd
+
+          # 还记得那个 unicorns.csv 文件吗？那个是我从 kaggle 上找到的别人已经
+          # 爬下来的关于独角兽公司的真实数据。也许你会觉得「我学这些好像不能真的
+          # 用起来」……可是现在不就到了用得上的场合吗？:)
+          # 这个 unicorns.csv 文件包含很多别的信息，包括他们的介绍链接、他们背后
+          # 的投资人，他们总部在哪个国家等等；但是那些不是这次任务的重点。现在，
+          # 我希望能够获取【公司名 Company】，【行业 Industry】和【估值 Last
+          # Valuation (Billion $)】这三个数据来进行进一步的分析；而这个获取的
+          # 工作，这里就交给你来做。
+          
+          unicorns = pd.read_csv('unicorns.csv')
+          # 任务：按要求补上这里的空缺
+          pre_data = ________
+          print(pre_data)
+  
+
+
+
+    - 大纲:
+        标题: 按行访问 DataFrame 中的数据
+        等级: 2
+    
+    - 发言:
+        谁: 吴枫
+        说:
+          - 我们刚刚已经看过如何从某个 DataFrame 中抽取列了；现在来谈一下如何获取**行**。
+          - "我们可以通过某行的**标签/名字**获取，也可以通过某行的**位置**获取；对，pandas 中的 DataFrame 和 Series 里的每一行都是可以有单独的名字的，每行的名字并不一定等于它所在的位置。"
+          - pandas 中的 DataFrame 和 Series，相应地有两个用来对行索引的对象：`.loc` 和 `.iloc`。前者使用行的名字进行索引，后者则使用行的位置（以 0 开始）进行索引。语法很简单，跟索引一个列表是一样的：`.loc[行的名字]` `.iloc[行的位置]`。
+          - 现在我们就来看一下这两个对象具体是如何使用的。
+
+    - 沙盒:
+        代码: |
+          import pandas as pd
+  
+          # 注意：这里的每一行数据都有名字：x，y 和 z。
+          a = pd.DataFrame({
+              'a': {'x': 1, 'y': 2, 'z': 3},
+              'b': {'x': 4, 'y': 5, 'z': 6},
+              'c': {'x': 7, 'y': 8, 'z': 9},
+          })
+          
+          
+          # 获取名字为 y 的那一行
+          print(a.loc['y'])
+          
+          # 获取第二行。从 0 数起的话第二行就是 .iloc[1]。这一行正好就是 y 这一行。
+          print(a.iloc[1])
+    
+    # TODO: 这里补充一个iloc 和 loc的选择题
+
+
+
+    - 大纲:
+        标题: 为 DataFrame 增添列
+        等级: 2
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 给 DataFrame 增加列的方式，常用的有两种。
+          - 第一种是直接赋值，就像这样：
+
+    - 沙盒:
+        代码: |
+          import pandas as pd 
+    
+          dataset = {
+              'country' : ['Thailand', 'Philippines', 'Monaco', 'Malta', 'Sweden', 'Paraguay', 'Latvia'],
+              'continent' : [None, None, 'Europe', None, 'Europe', None, 'Europe'],
+              'capital':['Bangkok', 'Manila', 'Monaco', 'Valletta', 'Stockholm', 'Asuncion', 'Riga']
+          }
+          countries = pd.DataFrame(dataset)
+          print(countries)
+
+          # 我们计划给上面的 countries 这个 DataFrame 增加一个叫 population 的列，
+          # 于是我们直接赋值给 countries['population']，就像这样：
+          countries['population'] = [61399000, 75967000, 39244, 380200, 10380491, 5496000, 2424200]
+          print(countries)
+    
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 这样新增的列，固定出现在 DataFrame 的最右边。
+          - 另外一种方式则是使用 `.insert` 方法插入新的列，调用方式是 `.insert(插入的列的位置, 列的名字, 该列的数据)`。插入之后，新的列的位置（以 0 开始）就在 `insert` 时选定的位置。
+
+    - 沙盒:
+        代码: |
+          import pandas as pd 
+    
+          dataset = {
+              'country' : ['Thailand', 'Philippines', 'Monaco', 'Malta', 'Sweden', 'Paraguay', 'Latvia'],
+              'continent' : [None, None, 'Europe', None, 'Europe', None, 'Europe'],
+              'capital':['Bangkok', 'Manila', 'Monaco', 'Valletta', 'Stockholm', 'Asuncion', 'Riga']
+          }
+          countries = pd.DataFrame(dataset)
+          print(countries)
+
+          # 我们计划给上面的 countries 在 continent 和 capital 中间插一个 population 列。
+          # 这个列会是结果的第三列，因此位置是 2。
+          # 同样地，insert 会直接修改 DataFrame。
+          countries.insert(2, 'population', [61399000, 75967000, 39244, 380200, 10380491, 5496000, 2424200])
+          print(countries)
+
+    # TODO: 在这里插一个习题
+
+    
+    - 大纲:
+        标题: 从 DataFrame 中删除列
+        等级: 2
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 上面我们已经学过如何从某个 DataFrame 中提取出想要的列；相对应地，我们也可以删掉某个 DataFrame 中我们不想要的列。删除列，需要用到 DataFrame 的 `drop` 方法，格式是 `.drop(axis=1, columns=列的名字)`。这个 `columns` 参数可以传一个列表；这样就是删除掉所有列表中所指示的列。
+          - 你可能会想问这个 `axis` 是干嘛的；简单点说，这个参数是用来指定是删除列还是删除**行**。对，这个方法同时也支持从 DataFrame 中删去不需要的行，这么做的格式是`.drop(axis=0, index=行的编号)`。
+
+    - 沙盒:
+        代码: |
+          import pandas as pd 
+    
+          dataset = {
+              'country' : ['Thailand', 'Philippines', 'Monaco', 'Malta', 'Sweden', 'Paraguay', 'Latvia'],
+              'continent' : [None, None, 'Europe', None, 'Europe', None, 'Europe'],
+              'capital':['Bangkok', 'Manila', 'Monaco', 'Valletta', 'Stockholm', 'Asuncion', 'Riga']
+          }
+          countries = pd.DataFrame(dataset)
+          print(countries)
+
+          # 对了：drop 方法不会改变原来的 DataFrame。
+          countries_no_capital = countries.drop(axis=1, columns='capital')
+          print(countries_no_capital)
+
+          countries_no_monaco = countries.drop(axis=0, index=2)
+          print(countries_no_monaco)
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 那么，我们现在就来练习一下吧！
+
+    - 沙盒:
+      # TODO: 增添预置文件
+      # 答案：pre_data = unicorns.drop(axis=1, columns=['City', 'Country', 'Company Website'])
+        代码: |
+          import pandas as pd
+          
+          unicorns = pd.read_csv('unicorns.csv')
+          # 假设 unicorns 这个数据集里的数据，我现在不需要【城市 City】【国家 Country】
+          # 和【公司网页 Company Website】这三列；这里的代码应该怎么写？
+          # 任务：按要求补上这里的空缺
+          pre_data = ________
+          print(pre_data)
+
+
+
+    - 大纲:
+        标题: 将数据导出到文件
+        等级: 2
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 当我们完成数据分析的工作时，有时会需要将数据导出到文件，也许是为了与团队内的同事共享，也许是为了进行进一步的处理（比如在 Excel 里进行可视化）。
+          - 还记得**导入**时用过的 `read_csv` 和 `read_excel` 吗？导出用的名字很类似，对应地是 `to_csv` 和 `to_excel`；我们可以调用 DataFrame 或者 Series 的 `to_csv` 和 `to_excel` 方法将它们导出为 CSV 或者 Excel 文件。同样的，最简单的调用方式依然是 `to_csv(文件名)` `to_excel(文件名)`。
+
+    - 沙盒:
+      # TODO: 增添预置文件
+      # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
+        代码: |
+          import pandas as pd
+
+          unicorns = pd.read_csv('unicorns.csv')
+          pre_data = unicorns[['Company', 'Industry', 'Last Valuation (Billion $)']]
+
+          # 还记得我们先前做过的那个任务吗？现在我计划要使用 Excel 做相应的图表，因此在这里，
+          # 我希望能够得到一个 Excel 文件。同样地，这次也是由你帮忙做这个工作。
+          # 任务：将 pre_data 保存到文件 unicorn_industry_valuation.xlsx。
+          pre_data.____(____)
+          print(pre_data)
+
+  
