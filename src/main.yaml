@@ -37,6 +37,7 @@ $schema: Dialog
           - 那么现在开始进行这次课程的第一个练习：在 Python 程序中加载 pandas。
     
     - 沙盒:
+        沙盒类型: normal
         代码: |
           # 这里应该填什么？
           import ____
