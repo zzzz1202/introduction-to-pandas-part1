@@ -58,7 +58,10 @@ $schema: Dialog
         说:
           - 上面出现 Successfully installed pandas-1.5.2 之类的字样，说明 pandas 已经安装成功。我们可以开始使用了！
           - 那么现在开始进行这次课程的第一个练习：在 Python 程序中加载 pandas。
-    
+
+    - 大纲:
+        标题: 练习：加载 pandas
+        等级: 3
     - 沙盒:
         沙盒类型: normal
         代码: |
@@ -139,6 +142,7 @@ $schema: Dialog
             + 构造用的值需要是一个字典或者列表。
             + 如果这个值是一个字典，那么字典内的一项对应表中的一**列**，列的名字就是对应的键的值；
             + 如果这个值是一个列表，那么列表内的一项对应表中的一**行**，列的名字是从 0 开始的数字。
+          - 下面就来演示一下具体的用法：
     
     - 沙盒:
         代码: |
@@ -161,6 +165,11 @@ $schema: Dialog
         谁: 吴枫
         说:
           - 那么，为了加深印象，接下来是一个简单的习题。
+
+
+    - 大纲:
+        标题: 练习：构造 DataFrame
+        等级: 3
     - 问卷:
         标题: |
           下面的 DataFrame 可以通过什么方式构造出来？
@@ -219,8 +228,8 @@ $schema: Dialog
           # 我们现在拿出 capital 这一列：
           print(countries['capital'])
 
-          # 任务：从 unicorns 表中拿出列名为 continent 的列。
-          continent = unicorns[___]
+          # 任务：从 countries 中拿出列名为 continent 的列。
+          continent = countries[___]
           print(continent)
           print(type(continent))
           # 你拿别的列也行，但是最好把变量名也相对应地变一下：要保持良好的代码习惯！
@@ -250,6 +259,9 @@ $schema: Dialog
           - "你或许在想：只有一个列的 DataFrame 跟一个 Series 有什么不同？这点我们在上面已经演示过了：一个 Series 是一个 Series，而只有一个列的 DataFrame 是一个只包含一个 Series 的字典。有点像是 `{0: [1,2,3]}` 和 `[1,2,3]` 之间的区别。"
           - 那么接下来，就用一道习题来加深印象。
 
+    - 大纲:
+        标题: 练习：构造 Series
+        等级: 3
     - 问卷:
         标题: |
           下面列举的调用中有哪些可以得到形如下述的 Series ？
@@ -281,7 +293,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 之前我们已经提到过我们可以使用列的名字去获取单独的列；我们也可以通过列的名字的**列表**去获取**多个列**。运行下面的程序
+          - 之前我们已经提到过我们可以使用列的名字去获取单独的列；我们也可以通过列的名字的**列表**去获取**多个列**：
 
     - 沙盒:
         代码: |
@@ -310,6 +322,9 @@ $schema: Dialog
           - 注意：这里的数组 index 本身需要是一个**列表**；像是 `my_dframe['n', 'prime']`（不是列表）或者 `my_dframe[('n', 'prime')]`（没有用列表而是用了元组）都是不行的。
           - 那么，为了加深印象，接下来是一个习题：
 
+    - 大纲:
+        标题: 练习：获取 DataFrame 中的多个列
+        等级: 3
     - 沙盒:
         # 预置文件:
         #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
@@ -348,7 +363,7 @@ $schema: Dialog
           print(countries['capital'])
 
           # 任务：从 unicorns 表中拿出列名为 continent 和 population 的列。
-          continent_and_population = unicorns[___]
+          continent_and_population = countries[___]
           print(continent_and_population)
 
 
@@ -385,8 +400,8 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - "`.iloc` 和 `.loc` 还有一个用法：当我们需要访问某个特定单元格的时候，我们可以直接通过 `.iloc` 和 `.loc` 选择而不需要先选择行之后再选择列。（其实 pandas 官方文档中不推荐这种“链条式”索引的方式，尤其是在修改 DataFrame 中的数据的时候）"
-          - "这种用法的格式：`.iloc[(行的位置, 列的位置)]` `.loc[(行的名字, 列的名字)]`，就像这样："
+          - "`.iloc` 和 `.loc` 还有一个用法：当我们需要访问某个特定单元格的时候，我们可以直接通过 `.iloc` 和 `.loc` 选择而不需要先选择行之后再选择列。（其实 pandas 官方文档中不推荐「先选择行/列再选择行/列」这种“链条式”索引的方式，尤其是在修改 DataFrame 中的数据的时候）"
+          - "这种用法的格式是`.iloc[(行的位置, 列的位置)]` `.loc[(行的名字, 列的名字)]`，就像这样："
 
     - 沙盒:
         代码: |
@@ -407,6 +422,14 @@ $schema: Dialog
           # 获取第 2 行第 3 列的单元格（注意：下标从0开始）
           print(a.iloc[(1, 2)])
 
+    - 发言:
+        谁: 吴枫
+        说:
+          - 那么，接下来是一个与此相关的习题。
+
+    - 大纲:
+        标题: 练习：获取单元格中的数据
+        等级: 3
 
     - 问卷:
         标题: |
@@ -522,6 +545,9 @@ $schema: Dialog
           countries.insert(2, 'population', [61399000, 75967000, 39244, 380200, 10380491, 5496000, 2424200])
           print(countries)
 
+    - 大纲:
+        标题: 练习：向 DataFrame 中插入新的列
+        等级: 3
     - 沙盒:
         # 答案: audi_cars.insert(2, 'price', [12500, 16500, 16800, 17300, 13900])
         代码: |
@@ -574,6 +600,9 @@ $schema: Dialog
         说:
           - 那么，我们现在就来练习一下吧。
 
+    - 大纲:
+        标题: 练习：从 DataFrame 中删除行/列
+        等级: 3
     - 沙盒:
         # 预置文件:
         #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
@@ -599,7 +628,10 @@ $schema: Dialog
               'price': [12500, 16500, 16800, 17300, 13900],
           })
 
-          # 现在，假设我不再需要 price 这一列，这里的代码应该怎么写？
+          # 现在，假设我不再需要：
+          #     (1) price 这一列
+          #     (2) 第 3 行
+          # 这里的代码应该怎么写？
           audi_cars_noprice = ____
           print(audi_cars_noprice)
 
