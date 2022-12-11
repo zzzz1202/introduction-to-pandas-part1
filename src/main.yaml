@@ -112,6 +112,9 @@ $schema: Dialog
           - 那么，现在就请你自己动手试一下如何加载数据文件吧。
     
     - 沙盒:
+        预置文件:
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+            文件名: unicorns.csv
         代码: |
           import pandas as pd
 
@@ -187,7 +190,8 @@ $schema: Dialog
 
     - 沙盒:
         预置文件:
-          - data/unicorns.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+            文件名: unicorns.csv
         代码: |
           import pandas as pd
           unicorns = pd.read_csv('unicorns.csv')
@@ -284,7 +288,8 @@ $schema: Dialog
 
     - 沙盒:
         预置文件:
-          - data/unicorns.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+            文件名: unicorns.csv
         代码: |
           import pandas as pd
 
@@ -549,7 +554,8 @@ $schema: Dialog
 
     - 沙盒:
         预置文件:
-          - data/unicorns.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+            文件名: unicorns.csv
         # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
         代码: |
           import pandas as pd
