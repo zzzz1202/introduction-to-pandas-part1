@@ -114,11 +114,12 @@ $schema: Dialog
     - 沙盒:
         预置文件:
           # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-            文件名: unicorns.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+            文件名: unicorns.xlsx
         代码: |
           import pandas as pd
 
-          # 请在下面把代码补充完整
+          # 请在下面加载文件 unicorns.xlsx
           unicorns = pd.____(____)
           print(unicorns)
           print(type(unicorns))
@@ -290,21 +291,22 @@ $schema: Dialog
 
     - 沙盒:
         预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-            文件名: unicorns.csv
+          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+            文件名: unicorns.xlsx
         代码: |
           import pandas as pd
 
-          # 还记得那个 unicorns.csv 文件吗？那个是我从 kaggle 上找到的别人已经
+          # 还记得那个 unicorns.xlsx 文件吗？那个是我从 kaggle 上找到的别人已经
           # 爬下来的关于独角兽公司的真实数据。也许你会觉得「我学这些好像不能真的
           # 用起来」……可是现在不就到了用得上的场合吗？:)
-          # 这个 unicorns.csv 文件包含很多别的信息，包括他们的介绍链接、他们背后
+          # 这个 unicorns.xlsx 文件包含很多别的信息，包括他们的介绍链接、他们背后
           # 的投资人，他们总部在哪个国家等等；但是那些不是这次任务的重点。现在，
           # 我希望能够获取【公司名 Company】，【行业 Industry】和【估值 Last
           # Valuation (Billion $)】这三个数据来进行进一步的分析；而这个获取的
           # 工作，这里就交给你来做。
           
-          unicorns = pd.read_csv('unicorns.csv')
+          unicorns = pd.read_excel('unicorns.xlsx')
           # 任务：按要求补上这里的空缺
           pre_data = ________
           print(pre_data)
@@ -536,12 +538,14 @@ $schema: Dialog
 
     - 沙盒:
         预置文件:
-          - data/unicorns.csv
+          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+            文件名: unicorns.xlsx
         # 答案：pre_data = unicorns.drop(axis=1, columns=['City', 'Country', 'Company Website'])
         代码: |
           import pandas as pd
           
-          unicorns = pd.read_csv('unicorns.csv')
+          unicorns = pd.read_excel('unicorns.xlsx')
           # 假设 unicorns 这个数据集里的数据，我现在不需要【城市 City】【国家 Country】
           # 和【公司网页 Company Website】这三列；这里的代码应该怎么写？
           # 任务：按要求补上这里的空缺
@@ -562,14 +566,15 @@ $schema: Dialog
 
     - 沙盒:
         预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-            文件名: unicorns.csv
+          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+            文件名: unicorns.xlsx
         刷新目录: 是
         # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
         代码: |
           import pandas as pd
 
-          unicorns = pd.read_csv('unicorns.csv')
+          unicorns = pd.read_excel('unicorns.xlsx')
           pre_data = unicorns[['Company', 'Industry', 'Last Valuation (Billion $)']]
 
           # 还记得我们先前做过的那个任务吗？现在我计划要使用 Excel 做相应的图表，因此在这里，
