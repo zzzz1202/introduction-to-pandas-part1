@@ -109,20 +109,20 @@ $schema: Dialog
         说:
           - "由于这两种文件格式非常常见，pandas 里面内置了读取这两种文件的函数 `read_csv()` 。
       和 `read_excel()`。这两个函数最简单的调用形式，就是 `read_csv(文件名)` `read_excel(文件名)`。"
-          - 那么，现在就请你自己动手试一下如何加载数据文件吧。
+          # - 那么，现在就请你自己动手试一下如何加载数据文件吧。
     
-    - 沙盒:
-        预置文件:
-          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
-            文件名: unicorns.xlsx
-        代码: |
-          import pandas as pd
-
-          # 请在下面加载文件 unicorns.xlsx
-          unicorns = pd.____(____)
-          print(unicorns)
-          print(type(unicorns))
+    # - 沙盒:
+    #     预置文件:
+    #       # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+    #       - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+    #         文件名: unicorns.xlsx
+    #     代码: |
+    #       import pandas as pd
+    # 
+    #       # 请在下面加载文件 unicorns.xlsx
+    #       unicorns = pd.____(____)
+    #       print(unicorns)
+    #       print(type(unicorns))
 
 
     - 大纲:
@@ -190,18 +190,39 @@ $schema: Dialog
         - 我们可以通过列的名字去抽取某个 `DataFrame` 里的任意一列，就像这样：
 
     - 沙盒:
-        预置文件:
-          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
-            文件名: unicorns.xlsx
+        # 预置文件:
+        #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+        #   - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+        #     文件名: unicorns.xlsx
+        # 代码: |
+        #   import pandas as pd
+        #   unicorns = pd.read_excel('unicorns.xlsx')
+        # 
+        #   # 任务：从 unicorns 表中拿出列名为 Company 的列。
+        #   company_name_list = unicorns['']
+        #   print(company_name_list)
+        #   print(type(company_name_list))
+        #   # 你拿别的列也行，但是最好把变量名也相对应地变一下：要保持良好的代码习惯！
         代码: |
-          import pandas as pd
-          unicorns = pd.read_excel('unicorns.xlsx')
+        
+          import pandas as pd 
+          
+          dataset = {
+              'country' : ['Thailand', 'Philippines', 'Monaco', 'Malta', 'Sweden', 'Paraguay', 'Latvia'],
+              'continent' : ['Asia', 'Asia', 'Europe', 'Europe', 'Europe', 'South America', 'Europe'],
+              'capital': ['Bangkok', 'Manila', 'Monaco', 'Valletta', 'Stockholm', 'Asuncion', 'Riga'],
+              'population': [61399000, 75967000, 39244, 380200, 10380491, 5496000, 2424200],
+          }
+          countries = pd.DataFrame(dataset)
+          print(countries)
 
-          # 任务：从 unicorns 表中拿出列名为 Company 的列。
-          company_name_list = unicorns['']
-          print(company_name_list)
-          print(type(company_name_list))
+          # 我们现在拿出 capital 这一列：
+          print(countries['capital'])
+
+          # 任务：从 unicorns 表中拿出列名为 continent 的列。
+          continent = unicorns[___]
+          print(continent)
+          print(type(continent))
           # 你拿别的列也行，但是最好把变量名也相对应地变一下：要保持良好的代码习惯！
 
     - 发言:
@@ -287,31 +308,48 @@ $schema: Dialog
         谁: 吴枫
         说:
           - 注意：这里的数组 index 本身需要是一个**列表**；像是 `my_dframe['n', 'prime']`（不是列表）或者 `my_dframe[('n', 'prime')]`（没有用列表而是用了元组）都是不行的。
-          - 那么接下来，我有一个相关的任务要交给你处理：
+          - 那么，为了加深印象，接下来是一个习题：
 
     - 沙盒:
-        预置文件:
-          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
-            文件名: unicorns.xlsx
+        # 预置文件:
+        #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+        #   - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+        #     文件名: unicorns.xlsx
+        # 代码: |
+        #   import pandas as pd
+        #   # 还记得那个 unicorns.xlsx 文件吗？那个是我从 kaggle 上找到的别人已经
+        #   # 爬下来的关于独角兽公司的真实数据。也许你会觉得「我学这些好像不能真的
+        #   # 用起来」……可是现在不就到了用得上的场合吗？:)
+        #   # 这个 unicorns.xlsx 文件包含很多别的信息，包括他们的介绍链接、他们背后
+        #   # 的投资人，他们总部在哪个国家等等；但是那些不是这次任务的重点。现在，
+        #   # 我希望能够获取【公司名 Company】，【行业 Industry】和【估值 Last
+        #   # Valuation (Billion $)】这三个数据来进行进一步的分析；而这个获取的
+        #   # 工作，这里就交给你来做。
+        #   
+        #   unicorns = pd.read_excel('unicorns.xlsx')
+        #   # 任务：按要求补上这里的空缺
+        #   pre_data = ________
+        #   print(pre_data)
+
         代码: |
-          import pandas as pd
-
-          # 还记得那个 unicorns.xlsx 文件吗？那个是我从 kaggle 上找到的别人已经
-          # 爬下来的关于独角兽公司的真实数据。也许你会觉得「我学这些好像不能真的
-          # 用起来」……可是现在不就到了用得上的场合吗？:)
-          # 这个 unicorns.xlsx 文件包含很多别的信息，包括他们的介绍链接、他们背后
-          # 的投资人，他们总部在哪个国家等等；但是那些不是这次任务的重点。现在，
-          # 我希望能够获取【公司名 Company】，【行业 Industry】和【估值 Last
-          # Valuation (Billion $)】这三个数据来进行进一步的分析；而这个获取的
-          # 工作，这里就交给你来做。
+        
+          import pandas as pd 
           
-          unicorns = pd.read_excel('unicorns.xlsx')
-          # 任务：按要求补上这里的空缺
-          pre_data = ________
-          print(pre_data)
-  
+          dataset = {
+              'country' : ['Thailand', 'Philippines', 'Monaco', 'Malta', 'Sweden', 'Paraguay', 'Latvia'],
+              'continent' : ['Asia', 'Asia', 'Europe', 'Europe', 'Europe', 'South America', 'Europe'],
+              'capital': ['Bangkok', 'Manila', 'Monaco', 'Valletta', 'Stockholm', 'Asuncion', 'Riga'],
+              'population': [61399000, 75967000, 39244, 380200, 10380491, 5496000, 2424200],
+          }
+          countries = pd.DataFrame(dataset)
+          print(countries)
 
+          # 我们现在拿出 capital 这一列：
+          print(countries['capital'])
+
+          # 任务：从 unicorns 表中拿出列名为 continent 和 population 的列。
+          continent_and_population = unicorns[___]
+          print(continent_and_population)
 
 
     - 大纲:
@@ -537,21 +575,33 @@ $schema: Dialog
           - 那么，我们现在就来练习一下吧。
 
     - 沙盒:
-        预置文件:
-          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
-            文件名: unicorns.xlsx
-        # 答案：pre_data = unicorns.drop(axis=1, columns=['City', 'Country', 'Company Website'])
+        # 预置文件:
+        #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+        #   - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+        #     文件名: unicorns.xlsx
+        # # 答案：pre_data = unicorns.drop(axis=1, columns=['City', 'Country', 'Company Website'])
+        # 代码: |
+        #   import pandas as pd
+        #   
+        #   unicorns = pd.read_excel('unicorns.xlsx')
+        #   # 假设 unicorns 这个数据集里的数据，我现在不需要【城市 City】【国家 Country】
+        #   # 和【公司网页 Company Website】这三列；这里的代码应该怎么写？
+        #   # 任务：按要求补上这里的空缺
+        #   pre_data = ________
+        #   print(pre_data)
         代码: |
-          import pandas as pd
-          
-          unicorns = pd.read_excel('unicorns.xlsx')
-          # 假设 unicorns 这个数据集里的数据，我现在不需要【城市 City】【国家 Country】
-          # 和【公司网页 Company Website】这三列；这里的代码应该怎么写？
-          # 任务：按要求补上这里的空缺
-          pre_data = ________
-          print(pre_data)
+          import pandas as pd 
 
+          audi_cars = pd.DataFrame({
+              'model': ['Audi A1', 'Audi A6', 'Audi A4', 'Audi A3','Audi A1'],
+              'year': [2017, 2016, 2017, 2019, 2016],
+              'fueltype': ['petrol', 'diesel', 'diesel', 'petrol', 'petrol']
+              'price': [12500, 16500, 16800, 17300, 13900],
+          })
+
+          # 现在，假设我不再需要 price 这一列，这里的代码应该怎么写？
+          audi_cars_noprice = ____
+          print(audi_cars_noprice)
 
 
     - 大纲:
@@ -564,24 +614,24 @@ $schema: Dialog
           - 当我们完成数据分析的工作时，有时会需要将数据导出到文件，也许是为了与团队内的同事共享，也许是为了进行进一步的处理（比如在 Excel 里进行可视化）。
           - 还记得**导入**时用过的 `read_csv` 和 `read_excel` 吗？导出用的名字很类似，对应地是 `to_csv` 和 `to_excel`；我们可以调用 DataFrame 或者 Series 的 `to_csv` 和 `to_excel` 方法将它们导出为 CSV 或者 Excel 文件。同样的，最简单的调用方式依然是 `to_csv(文件名)` `to_excel(文件名)`。
 
-    - 沙盒:
-        预置文件:
-          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
-            文件名: unicorns.xlsx
-        刷新目录: 是
-        # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
-        代码: |
-          import pandas as pd
-
-          unicorns = pd.read_excel('unicorns.xlsx')
-          pre_data = unicorns[['Company', 'Industry', 'Last Valuation (Billion $)']]
-
-          # 还记得我们先前做过的那个任务吗？现在我计划要使用 Excel 做相应的图表，因此在这里，
-          # 我希望能够得到一个 Excel 文件。同样地，这次也是由你帮忙做这个工作。
-          # 任务：将 pre_data 保存到文件 unicorn_industry_valuation.xlsx。
-          pre_data.____(____)
-          print(pre_data)
+    # - 沙盒:
+    #     预置文件:
+    #       # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+    #       - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+    #         文件名: unicorns.xlsx
+    #     刷新目录: 是
+    #     # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
+    #     代码: |
+    #       import pandas as pd
+    # 
+    #       unicorns = pd.read_excel('unicorns.xlsx')
+    #       pre_data = unicorns[['Company', 'Industry', 'Last Valuation (Billion $)']]
+    # 
+    #       # 还记得我们先前做过的那个任务吗？现在我计划要使用 Excel 做相应的图表，因此在这里，
+    #       # 我希望能够得到一个 Excel 文件。同样地，这次也是由你帮忙做这个工作。
+    #       # 任务：将 pre_data 保存到文件 unicorn_industry_valuation.xlsx。
+    #       pre_data.____(____)
+    #       print(pre_data)
 
     - 大纲:
         标题: 回顾与总结
