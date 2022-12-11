@@ -563,6 +563,7 @@ $schema: Dialog
         预置文件:
           - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
             文件名: unicorns.csv
+        刷新目录: 是
         # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
         代码: |
           import pandas as pd
