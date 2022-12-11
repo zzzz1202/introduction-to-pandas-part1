@@ -113,7 +113,7 @@ $schema: Dialog
     
     - 沙盒:
         预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
             文件名: unicorns.csv
         代码: |
           import pandas as pd
@@ -190,11 +190,12 @@ $schema: Dialog
 
     - 沙盒:
         预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-            文件名: unicorns.csv
+          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+            文件名: unicorns.xlsx
         代码: |
           import pandas as pd
-          unicorns = pd.read_csv('unicorns.csv')
+          unicorns = pd.read_excel('unicorns.xlsx')
 
           # 任务：从 unicorns 表中拿出列名为 Company 的列。
           company_name_list = unicorns['']
