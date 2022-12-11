@@ -1,13 +1,36 @@
 $schema: Dialog
 
 对话:
-  标题: Pandas 初步
+  标题: Pandas 初步（一）
+
+  大纲列表:
+    - 标题: Pandas 初步（一）
+      等级: 1
+    - 标题: 安装 pandas
+      等级: 2
+    - 标题: 数据在 pandas 中的表示
+      等级: 2
+    - 标题: 从 DataFrame 中抽取特定的列
+      等级: 2
+    - 标题: 按行访问 DataFrame 中的数据
+      等级: 2
+    - 标题: 为 DataFrame 增添列
+      等级: 2
+    - 标题: 从 DataFrame 中删除列
+      等级: 2
+    - 标题: 将数据导出到文件
+      等级: 2
+    - 标题: 回顾与总结
+      等级: 2
 
   人物列表:
     - 姓名: 吴枫  #第一个人物昵称
       地址: https://res.pandateacher.com/QKNAE4A61668520897794.jpg
                 #图片可以通过上方工具栏的图片功能上传
   内容:
+    - 大纲:
+        标题: Pandas 初步（一）
+        等级: 2
     - 发言:
         谁: 吴枫
         说:
@@ -89,7 +112,6 @@ $schema: Dialog
           - 那么，现在就请你自己动手试一下如何加载数据文件吧。
     
     - 沙盒:
-        # TODO: 加预置文件
         代码: |
           import pandas as pd
 
@@ -97,7 +119,6 @@ $schema: Dialog
           unicorns = pd.____(____)
           print(unicorns)
           print(type(unicorns))
-
 
 
     - 大纲:
@@ -116,7 +137,6 @@ $schema: Dialog
             + 如果这个值是一个列表，那么列表内的一项对应表中的一**行**，列的名字是从 0 开始的数字。
     
     - 沙盒:
-        # TODO: 加预置文件
         代码: |
           import pandas as pd
 
@@ -166,7 +186,8 @@ $schema: Dialog
         - 我们可以通过列的名字去抽取某个 `DataFrame` 里的任意一列，就像这样：
 
     - 沙盒:
-        # TODO: 加预置文件
+        预置文件:
+          - data/unicorns.csv
         代码: |
           import pandas as pd
           unicorns = pd.read_csv('unicorns.csv')
@@ -259,11 +280,11 @@ $schema: Dialog
         谁: 吴枫
         说:
           - 注意：这里的数组 index 本身需要是一个**列表**；像是 `my_dframe['n', 'prime']`（不是列表）或者 `my_dframe[('n', 'prime')]`（没有用列表而是用了元组）都是不行的。
-          - 那么接下来，有一个[]。
+          - 那么接下来，我有一个相关的任务要交给你处理：
 
     - 沙盒:
-      # TODO: 增添预置文件
-      # 答案：pre_data = unicorns[['Company', 'Industry', 'Last Valuation (Billion $)']]
+        预置文件:
+          - data/unicorns.csv
         代码: |
           import pandas as pd
 
@@ -314,9 +335,88 @@ $schema: Dialog
           # 获取第二行。从 0 数起的话第二行就是 .iloc[1]。这一行正好就是 y 这一行。
           print(a.iloc[1])
     
-    # TODO: 这里补充一个iloc 和 loc的选择题
+    - 发言:
+        谁: 吴枫
+        说:
+          - "`.iloc` 和 `.loc` 还有一个用法：当我们需要访问某个特定单元格的时候，我们可以直接通过 `.iloc` 和 `.loc` 选择而不需要先选择行之后再选择列。（其实 pandas 官方文档中不推荐这种“链条式”索引的方式，尤其是在修改 DataFrame 中的数据的时候）"
+          - "这种用法的格式：`.iloc[(行的位置, 列的位置)]` `.loc[(行的名字, 列的名字)]`，就像这样："
+
+    - 沙盒:
+        代码: |
+          import pandas as pd
+  
+          # 注意：这里的每一行数据都有名字：x，y 和 z。
+          a = pd.DataFrame({
+              'a': {'x': 1, 'y': 2, 'z': 3},
+              'b': {'x': 4, 'y': 5, 'z': 6},
+              'c': {'x': 7, 'y': 8, 'z': 9},
+          })
+          
+          
+          # 获取名字为 x 的那一行，名字为 a 的那一列对应的单元格
+          # 注意：里面的是二元组 ('x', 'a') 而不是列表 ['x', 'a']！
+          print(a.loc[('x', 'a')])
+          
+          # 获取第 2 行第 3 列的单元格（注意：下标从0开始）
+          print(a.iloc[(1, 2)])
 
 
+    - 问卷:
+        标题: |
+          假设我有一个如下的 DataFrame 存在变量 `city_size` 里：
+          ```
+                      country       size(km2)
+          Dublin      Ireland       117.8
+          Edinburg    Scotland      264
+          Munich      Germany       310.7
+          Amsterdam   Netherlands   219.3
+          ```
+          那么我要如何选择才能得到 Edinburg 对应的国家？
+        类型: 多选
+        选项:
+          - 标记: A
+            内容: "city_size.loc['Edinburg']['country']"
+          - 标记: B
+            内容: "city_size.iloc['Edinburg']['country']"
+          - 标记: C
+            内容: "city_size.iloc[(0, 1)]"
+          - 标记: D
+            内容: "city_size['country'].loc[1]"
+          - 标记: E
+            内容: "city_size.loc[('Edinburg', 'country')]"
+          - 标记: F
+            内容: "city_size.loc[['Edinburg', 'country']]"
+          - 标记: G
+            内容: "city_size.loc(['Edinburg', 'country'])"
+        答案: [A,C,E]
+        解析: |
+          A 虽然是链条式索引但是确实可以得到结果。
+          B `.iloc` 必须用行的位置（整型），不能用行的标签。
+          D `.loc` 寻找的是带有该标签的行，不是位于某个位置的行。
+          F 用了列表而不是二元组。
+          G `.loc` 可以当作方法调用，但是这不是正确的格式。
+
+    - 大纲:
+        标题: 修改 DataFrame 单元格中的值
+        等级: 2
+    - 发言:
+        谁: 吴枫
+        说:
+          - 现在，我们已经知道如何访问某个 DataFrame 中的行/列/单元格；上面提到的 `.loc` 和 `.iloc` 也可用于修改 DaaFrame 中的数据，就像这样：
+    - 沙盒:
+        代码: |
+          import pandas as pd
+
+          # 注意：这里的每一行数据都有名字：x，y 和 z。
+          a = pd.DataFrame({
+              'a': {'x': 1, 'y': 2, 'z': 3},
+              'b': {'x': 4, 'y': 5, 'z': 6},
+              'c': {'x': 7, 'y': 8, 'z': 9},
+          })
+
+          print(a.loc[('x', 'a')])
+          a.loc[('x', 'a')] = 10
+          print(a.loc[('x', 'a')])
 
     - 大纲:
         标题: 为 DataFrame 增添列
@@ -325,8 +425,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 给 DataFrame 增加列的方式，常用的有两种。
-          - 第一种是直接赋值，就像这样：
+          - 给 DataFrame 增加列的方式，常用的有两种。第一种是直接赋值，就像这样：
 
     - 沙盒:
         代码: |
@@ -370,9 +469,24 @@ $schema: Dialog
           countries.insert(2, 'population', [61399000, 75967000, 39244, 380200, 10380491, 5496000, 2424200])
           print(countries)
 
-    # TODO: 在这里插一个习题
+    - 沙盒:
+        # 答案: audi_cars.insert(2, 'price', [12500, 16500, 16800, 17300, 13900])
+        代码: |
+          import pandas as pd 
+          
+          audi_cars = pd.DataFrame({
+              'model': ['Audi A1', 'Audi A6', 'Audi A4', 'Audi A3','Audi A1'],
+              'year': [2017, 2016, 2017, 2019, 2016],
+              'fueltype': ['petrol', 'diesel', 'diesel', 'petrol', 'petrol']
+          })
 
-    
+          # 现在，假设我从另外一个地方得到了如下的价格数据：
+          #     [12500, 16500, 16800, 17300, 13900]
+          # 我希望把这个数据加在 year 和 fueltype 的中间（即第 2 列）。
+          # 任务：请把下面的代码补充完整。
+          ____
+          print(audi_cars)
+         
     - 大纲:
         标题: 从 DataFrame 中删除列
         等级: 2
@@ -385,7 +499,7 @@ $schema: Dialog
 
     - 沙盒:
         代码: |
-          import pandas as pd 
+          import pandas as pd
     
           dataset = {
               'country' : ['Thailand', 'Philippines', 'Monaco', 'Malta', 'Sweden', 'Paraguay', 'Latvia'],
@@ -405,11 +519,12 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 那么，我们现在就来练习一下吧！
+          - 那么，我们现在就来练习一下吧。
 
     - 沙盒:
-      # TODO: 增添预置文件
-      # 答案：pre_data = unicorns.drop(axis=1, columns=['City', 'Country', 'Company Website'])
+        预置文件:
+          - data/unicorns.csv
+        # 答案：pre_data = unicorns.drop(axis=1, columns=['City', 'Country', 'Company Website'])
         代码: |
           import pandas as pd
           
@@ -433,8 +548,9 @@ $schema: Dialog
           - 还记得**导入**时用过的 `read_csv` 和 `read_excel` 吗？导出用的名字很类似，对应地是 `to_csv` 和 `to_excel`；我们可以调用 DataFrame 或者 Series 的 `to_csv` 和 `to_excel` 方法将它们导出为 CSV 或者 Excel 文件。同样的，最简单的调用方式依然是 `to_csv(文件名)` `to_excel(文件名)`。
 
     - 沙盒:
-      # TODO: 增添预置文件
-      # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
+        预置文件:
+          - data/unicorns.csv
+        # 答案：pre_data.to_excel('unicorn_industry_valuation.xlsx')
         代码: |
           import pandas as pd
 
@@ -446,5 +562,23 @@ $schema: Dialog
           # 任务：将 pre_data 保存到文件 unicorn_industry_valuation.xlsx。
           pre_data.____(____)
           print(pre_data)
+
+    - 大纲:
+        标题: 回顾与总结
+        等级: 2
+    - 发言:
+        谁: 吴枫
+        说:
+          - 让我们来回顾一下这次课程中讲过的内容：
+          - |
+            + 使用 pandas 读取数据到 Python / 从 Python 导出数据
+            + 如何直接从 Python 内的值构造 pandas 的 Series 和 DataFrame
+            + 如何获取特定的行/列
+            + 如何删除特定的行/列
+            + 如何修改某个 DataFrame 或 Series 的任意单元格中的数据
+          - 这些知识（加上我们的 Python 知识）在理论上而言已经足够我们进行任意的数据分析任务了！但是当然，pandas 已经提供了许多数据分析中常用的方法和函数，我们在下一节课就会对它们进行讲解。
+
+    - 完课:
+    - 结束: 
 
   
