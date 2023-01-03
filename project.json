@@ -6,7 +6,7 @@
     "input": "src",
     "main": "main",
     "schema": {
-        "url": "https://surfer-modelling.cleword.cn/schema"
+        "url": "https://cleword.cn/client/surfer/#/system"
     },
     "system": {
         "name": "Surfer",
