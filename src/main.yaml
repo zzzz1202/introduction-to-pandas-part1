@@ -1,10 +1,10 @@
 $schema: Dialog
 
 对话:
-  标题: Pandas 初步（一）
+  标题: 初识 Pandas（一）
 
   大纲列表:
-    - 标题: Pandas 初步（一）
+    - 标题: 初识 Pandas（一）
       等级: 1
     - 标题: 安装 pandas
       等级: 2
@@ -27,7 +27,7 @@ $schema: Dialog
                 #图片可以通过上方工具栏的图片功能上传
   内容:
     - 大纲:
-        标题: Pandas 初步（一）
+        标题: 初识 Pandas（一）
         等级: 2
     - 发言:
         谁: 吴枫
@@ -46,9 +46,21 @@ $schema: Dialog
         谁: 吴枫
         说:
           - 既然到了这里，那么我就假设你的电脑上已经安装好 Python 了。
+          - 😅如果还没有，那就先移步到Python安装秘籍~
           - 网上的教程大多都在通过使用 Anaconda 安装 JupyterLab 来间接安装 pandas，但是这次我们会直接从 PyPI 获取 pandas。（如果这些名字感觉看的一头雾水，不用担心，只要你的电脑上装好了 Python 就可以）
           - PyPI 是 Python 官方的一个在线仓库，绝大多数 Python 相关的库和软件包都可以通过 PyPI 获取。
-          - 在终端下执行命令：`python3 -m pip install pandas`。你应该能够看到类似这样的输出结果：
+          - 进入终端后，输入如下安装命令，并按【回车键】开始安装。你应该能够看到类似这样的输出结果：
+          - |
+            Mac电脑：
+            ```python
+            python3 -m pip install pandas
+            ```
+            Win电脑：
+            ```python
+            pip install pandas
+            ```
+          - 你应该能够看到类似这样的输出结果：
+   
     - 图片:
         地址: https://static.cleword.cn/uploads/ab5fa961/pNF0Z22TCw43xwv2g2vW-.webp.png
     - 发言:
@@ -60,11 +72,11 @@ $schema: Dialog
     - 大纲:
         标题: 练习：加载 pandas
         等级: 3
-    - 沙盒:
-        沙盒类型: normal
-        代码: |
-          # 这里应该填什么？
-          import ____
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
+            # 这里应该填什么？
+            import ____
 
     - 发言:
         谁: 吴枫
@@ -87,8 +99,9 @@ $schema: Dialog
             + 如果这个值是一个列表，那么列表内的一项对应表中的一**行**，列的名字是从 0 开始的数字。
           - 下面就来演示一下具体的用法：
     
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd
 
           my_2darray_value = [[1, 1, 1], [2, 1, 2], [3, 2, 6], [4, 3, 24], [5, 5, 120], [6, 8, 720]]
@@ -141,7 +154,9 @@ $schema: Dialog
         说:
         - 我们可以通过列的名字去抽取某个 `DataFrame` 里的任意一列，就像这样：
 
-    - 沙盒:
+    - 内嵌沙盒:
+         类型: app-jupyter
+
         # 预置文件:
         #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
         #   - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
@@ -155,8 +170,8 @@ $schema: Dialog
         #   print(company_name_list)
         #   print(type(company_name_list))
         #   # 你拿别的列也行，但是最好把变量名也相对应地变一下：要保持良好的代码习惯！
-        代码: |
-        
+
+         代码片段: |
           import pandas as pd 
           
           dataset = {
@@ -182,8 +197,9 @@ $schema: Dialog
         说:
           - 在程序的最后，我们输出了我们拿到的列的类型，得到的结果是：这是一个 `pandas.core.series.Series` 的实例。这是 pandas 内部用来表示“一列数据”的类。可以这么想： DataFrame 有点像是一种包含 Series 的字典。
           - "当然，与 `DataFrame` 相同，我们同样也可以直接构造出一个 `Series`，就像这样："
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd
 
           my_fib_list = [1, 1, 2, 3, 5, 8, 13, 21]
@@ -237,9 +253,9 @@ $schema: Dialog
         谁: 吴枫
         说:
           - 之前我们已经提到过我们可以使用列的名字去获取单独的列；我们也可以通过列的名字的**列表**去获取**多个列**：
-
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd
 
           my_data = {
@@ -268,7 +284,9 @@ $schema: Dialog
     - 大纲:
         标题: 练习：获取 DataFrame 中的多个列
         等级: 3
-    - 沙盒:
+    - 内嵌沙盒:
+         类型: app-jupyter
+
         # 预置文件:
         #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
         #   - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
@@ -289,7 +307,8 @@ $schema: Dialog
         #   pre_data = ________
         #   print(pre_data)
 
-        代码: |
+
+         代码片段: |
         
           import pandas as pd 
           
@@ -322,8 +341,9 @@ $schema: Dialog
           - pandas 中的 DataFrame 和 Series，相应地有两个用来对行索引的对象：`.loc` 和 `.iloc`。前者使用行的名字进行索引，后者则使用行的位置（以 0 开始）进行索引。语法很简单，跟索引一个列表是一样的：`.loc[行的名字]` `.iloc[行的位置]`。
           - 现在我们就来看一下这两个对象具体是如何使用的。
 
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd
   
           # 注意：这里的每一行数据都有名字：x，y 和 z。
@@ -346,8 +366,9 @@ $schema: Dialog
           - "`.iloc` 和 `.loc` 还有一个用法：当我们需要访问某个特定单元格的时候，我们可以直接通过 `.iloc` 和 `.loc` 选择而不需要先选择行之后再选择列。（其实 pandas 官方文档中不推荐「先选择行/列再选择行/列」这种“链条式”索引的方式，尤其是在修改 DataFrame 中的数据的时候）"
           - "这种用法的格式是`.iloc[(行的位置, 列的位置)]` `.loc[(行的名字, 列的名字)]`，就像这样："
 
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd
   
           # 注意：这里的每一行数据都有名字：x，y 和 z。
@@ -420,8 +441,9 @@ $schema: Dialog
         谁: 吴枫
         说:
           - 现在，我们已经知道如何访问某个 DataFrame 中的行/列/单元格；上面提到的 `.loc` 和 `.iloc` 也可用于修改 DaaFrame 中的数据，就像这样：
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd
 
           # 注意：这里的每一行数据都有名字：x，y 和 z。
@@ -446,8 +468,9 @@ $schema: Dialog
         说:
           - 给 DataFrame 增加列的方式，常用的有两种。第一种是直接赋值，就像这样：
 
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd 
     
           dataset = {
@@ -470,8 +493,9 @@ $schema: Dialog
           - 这样新增的列，固定出现在 DataFrame 的最右边。
           - 另外一种方式则是使用 `.insert` 方法插入新的列，调用方式是 `.insert(插入的列的位置, 列的名字, 该列的数据)`。插入之后，新的列的位置（以 0 开始）就在 `insert` 时选定的位置。
 
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd 
     
           dataset = {
@@ -491,9 +515,12 @@ $schema: Dialog
     - 大纲:
         标题: 练习：向 DataFrame 中插入新的列
         等级: 3
-    - 沙盒:
+    - 内嵌沙盒:
+         类型: app-jupyter
+
         # 答案: audi_cars.insert(2, 'price', [12500, 16500, 16800, 17300, 13900])
-        代码: |
+
+         代码片段: |
           import pandas as pd 
           
           audi_cars = pd.DataFrame({
@@ -519,8 +546,9 @@ $schema: Dialog
           - 上面我们已经学过如何从某个 DataFrame 中提取出想要的列；相对应地，我们也可以删掉某个 DataFrame 中我们不想要的列。删除列，需要用到 DataFrame 的 `drop` 方法，格式是 `.drop(axis=1, columns=列的名字)`。这个 `columns` 参数可以传一个列表；这样就是删除掉所有列表中所指示的列。
           - 你可能会想问这个 `axis` 是干嘛的；简单点说，这个参数是用来指定是删除列还是删除**行**。对，这个方法同时也支持从 DataFrame 中删去不需要的行，这么做的格式是`.drop(axis=0, index=行的编号)`。
 
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+         类型: app-jupyter
+         代码片段: |
           import pandas as pd
     
           dataset = {
@@ -546,7 +574,9 @@ $schema: Dialog
     - 大纲:
         标题: 练习：从 DataFrame 中删除行/列
         等级: 3
-    - 沙盒:
+    - 内嵌沙盒:
+         类型: app-jupyter
+
         # 预置文件:
         #   # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
         #   - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
@@ -561,7 +591,8 @@ $schema: Dialog
         #   # 任务：按要求补上这里的空缺
         #   pre_data = ________
         #   print(pre_data)
-        代码: |
+
+         代码片段: |
           import pandas as pd 
 
           audi_cars = pd.DataFrame({
