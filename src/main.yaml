@@ -3,6 +3,7 @@ $schema: Dialog
 对话:
   标题: 初识 Pandas（一）
 
+
   大纲列表:
     - 标题: 初识 Pandas（一）
       等级: 1
@@ -34,8 +35,9 @@ $schema: Dialog
         说:
           - 同学你好！我是吴枫。
           - Python，数据分析。Python，数据分析。Python，数据分析——这两者好像总是被放到一起。
-          - 事实也确实如此：Python并不专门为数据分析设计，但却是目前最为流行的数据分析工具之一。也许这正是你在这里的原因：也许你就是因为想要知道怎么使用 Python 进行数据分析。
-          - 不用担心！我现在就带领你开始学习 pandas 。pandas 是 Python 目前最为知名的数据分析库，如果你听说过 Python 可以用于数据分析，那么你也许也听说过 pandas 的大名。
+          - 事实也确实如此：Python并不专门为数据分析设计，但却是<span style="background-color:LightSkyBlue">目前最为流行的数据分析工具之一。</span>
+          - 也许这正是你在这里的原因：因为你想要知道怎么使用 Python 进行数据分析。
+          - 不用担心！我现在就带领你开始学习 pandas 。<strong><font color=RoyalBlue>pandas</strong></font> 是 Python 目前<span style="background-color:LightSkyBlue">最为知名的数据分析库</span>，如果你听说过 Python 可以用于数据分析，那么你也许也听说过 pandas 的大名。
           - 那么首先，我们来在电脑上安装 pandas。
 
     - 大纲:
@@ -47,7 +49,7 @@ $schema: Dialog
         说:
           - 既然到了这里，那么我就假设你的电脑上已经安装好 Python 了。
           - 😅如果还没有，那就先移步到Python安装秘籍~
-          - 网上的教程大多都在通过使用 Anaconda 安装 JupyterLab 来间接安装 pandas，但是这次我们会直接从 PyPI 获取 pandas。（如果这些名字感觉看的一头雾水，不用担心，只要你的电脑上装好了 Python 就可以）
+          - 网上的教程大多都在通过使用 Anaconda 安装 JupyterLab 来间接安装 pandas，但是这次我们会直接从 PyPI 获取 pandas。<font color=SlateGray>（如果这些名字感觉看的一头雾水，不用担心，只要你的电脑上装好了 Python 就可以）</font>
           - PyPI 是 Python 官方的一个在线仓库，绝大多数 Python 相关的库和软件包都可以通过 PyPI 获取。
           - 进入终端后，输入如下安装命令，并按【回车键】开始安装。你应该能够看到类似这样的输出结果：
           - |
@@ -68,6 +70,8 @@ $schema: Dialog
         说:
           - 上面出现 Successfully installed pandas-1.5.2 之类的字样，说明 pandas 已经安装成功。我们可以开始使用了！
           - 那么现在开始进行这次课程的第一个练习：在 Python 程序中加载 pandas。
+          - 🤭思考一下，怎么加载 pandas ？
+
 
     - 大纲:
         标题: 练习：加载 pandas
@@ -81,7 +85,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 没错，加载 pandas 只需要 `import pandas` 就可以了。当然，大部分人会用形如 `import pandas as pd` 这样的写法；这是为了简短：通过使用 `as`，程序之后就可以直接用 `pd` 指代 `pandas` 了。
+          - 没错，加载 pandas 只需要 `import pandas` 就可以了。当然，大部分人会用形如 `import pandas as pd` 这样的写法；这是为了之后使用更加简短：通过使用 `as`，程序之后就可以直接用 `pd` 指代 `pandas` 了。
 
     - 大纲:
         标题: 数据在 pandas 中的表示
@@ -89,9 +93,10 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - "我们日常所接触到的绝大部分数据都是以表格的形式呈现的；`DataFrame` 是 pandas 内部用来表示表格的类，在 Python 里使用 pandas 进行数据分析，少不了跟各种各样的 `DataFrame` 打交道。"
-          - "我们会接触到的 `DataFrame` 时常是从另外的文件加载而来（我们会在下一节课学习如何使用 pandas 加载外部文件），但是有时我们需要分析的数据并不一定来自某个外部的文件；也许我们在进行数据分析之前，就已经在程序内部拿到了需要的数据。这个时候，我们可以直接调用 `DataFrame` 类的构造器，直接构造出一个表来。简单点说："
-
+          - "我们日常所接触到的绝大部分数据都是以表格的形式呈现的
+          - <strong><font color=RoyalBlue>DataFrame</strong></font> 是 pandas 内部用来表示表格的类，在 Python 里使用 pandas 进行数据分析，少不了跟各种各样的 <strong><font color=RoyalBlue>DataFrame</strong></font> 打交道。"
+          - 我们会接触到的 <strong><font color=RoyalBlue>DataFrame</strong></font> 时常是从另外的文件加载而来（我们会在下一节课学习如何使用 pandas 加载外部文件），但是有时我们需要分析的数据并不一定来自某个外部的文件；
+          - 也许我们在进行数据分析之前，就已经在程序内部拿到了需要的数据。这个时候，我们可以直接调用 <strong><font color=RoyalBlue>DataFrame</strong></font> 类的构造器，直接构造出一个表来。简单点说：
           - |
             + 构造用的值需要是一个字典或者列表。
             + 如果这个值是一个字典，那么字典内的一项对应表中的一**列**，列的名字就是对应的键的值；
@@ -151,7 +156,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-        - 我们可以通过列的名字去抽取某个 `DataFrame` 里的任意一列，就像这样：
+        - 我们可以通过列的名字去抽取某个 <strong><font color=RoyalBlue>DataFrame</strong></font> 里的任意一列，就像这样：
 
     - 内嵌沙盒:
          类型: app-jupyter
@@ -194,8 +199,9 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 在程序的最后，我们输出了我们拿到的列的类型，得到的结果是：这是一个 `pandas.core.series.Series` 的实例。这是 pandas 内部用来表示“一列数据”的类。可以这么想： DataFrame 有点像是一种包含 Series 的字典。
-          - "当然，与 `DataFrame` 相同，我们同样也可以直接构造出一个 `Series`，就像这样："
+          - 🤔你成功了吗？根据任务要求，我们需要从 countries DataFrame 中提取名为 continent 的列。为此，我们可以将 ___ 替换为 'continent'。
+          - 在程序的最后，我们输出了我们拿到的列的类型，得到的结果是：这是一个 `pandas.core.series.Series` 的实例。这是 pandas 内部用来表示“一列数据”的类。可以这么想： <strong><font color=RoyalBlue>DataFrame</strong></font> 有点像是一种包含 Series 的字典。
+          - "当然，与 <strong><font color=RoyalBlue>DataFrame</strong></font> 相同，我们同样也可以直接构造出一个 `Series`，就像这样："
     - 内嵌沙盒:
          类型: app-jupyter
          代码片段: |
@@ -206,7 +212,7 @@ $schema: Dialog
           my_fib_pdseries = pd.Series(my_fib_list)
           print(my_fib_pdseries)
 
-          # 注意：跟 DataFrame 一样，我们也可以用字典构造 pd.Series……
+          # 注意：跟 <strong><font color=RoyalBlue>DataFrame</strong></font> 一样，我们也可以用字典构造 pd.Series……
           # 注意这里的输出跟上面的有什么不同，尤其是最左边
           data_5 = pd.Series({'n': 5, 'fib': 5, 'fac': 120})
           print(data_5)
@@ -214,7 +220,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - "你或许在想：只有一个列的 DataFrame 跟一个 Series 有什么不同？这点我们在上面已经演示过了：一个 Series 是一个 Series，而只有一个列的 DataFrame 是一个只包含一个 Series 的字典。有点像是 `{0: [1,2,3]}` 和 `[1,2,3]` 之间的区别。"
+          - "你或许在想：只有一个列的 <strong><font color=RoyalBlue>DataFrame</strong></font> 跟一个 Series 有什么不同？这点我们在上面已经演示过了：一个 Series 是一个 Series，而只有一个列的 <strong><font color=RoyalBlue>DataFrame</strong></font> 是一个只包含一个 Series 的字典。有点像是 `{0: [1,2,3]}` 和 `[1,2,3]` 之间的区别。"
           - 那么接下来，就用一道习题来加深印象。
 
     - 大纲:
@@ -240,9 +246,9 @@ $schema: Dialog
             内容: "pd.Series({0: 1, 1: 3, 2: 5})"
         答案: [B,C,D]
         解析: |
-          A 构造的 Series 标签不对（题目中的标签是 0 1 2， A 的结果是 0 2 4。）
+          A 这个 Series 的索引值分别是 0, 2 和 4，对应的值分别是 1, 3 和 5。注意，Series 是一个一维数组，它可以存储各种数据类型（整数、浮点数、字符串等），并为每个数据点分配一个标签（本例中的标签是 0, 2, 4）。
 
-          C 是先构造一个 DataFrame 之后再从中抽取出 Series。
+          C 在 DataFrame 中，有一个名为 0 的列，其中包含了值 1, 3 和 5。每个值都在一个单独的行中。
 
     - 大纲:
         标题: 从 DataFrame 中抽取特定的列
@@ -335,9 +341,9 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 我们刚刚已经看过如何从某个 DataFrame 中抽取列了；现在来谈一下如何获取**行**。
-          - "我们可以通过某行的**标签/名字**获取，也可以通过某行的**位置**获取；对，pandas 中的 DataFrame 和 Series 里的每一行都是可以有单独的名字的，每行的名字并不一定等于它所在的位置。"
-          - pandas 中的 DataFrame 和 Series，相应地有两个用来对行索引的对象：`.loc` 和 `.iloc`。前者使用行的名字进行索引，后者则使用行的位置（以 0 开始）进行索引。语法很简单，跟索引一个列表是一样的：`.loc[行的名字]` `.iloc[行的位置]`。
+          - 我们刚刚已经看过如何从某个 <strong><font color=RoyalBlue>DataFrame</strong></font> 中抽取列了；现在来谈一下如何获取**行**。
+          - "我们可以通过某行的**标签/名字**获取，也可以通过某行的**位置**获取；对了，pandas 中的 <strong><font color=RoyalBlue>DataFrame</strong></font> 和 Series 里的每一行都是可以有单独的名字的，每行的名字并不一定等于它所在的位置。"
+          - pandas 中的 <strong><font color=RoyalBlue>DataFrame 和 Series</strong></font>，相应地有两个用来对行索引的对象：`.loc` 和 `.iloc`。前者使用行的名字进行索引，后者则使用行的位置（以 0 开始）进行索引。语法很简单，跟索引一个列表是一样的：`.loc[行的名字]` `.iloc[行的位置]`。
           - 现在我们就来看一下这两个对象具体是如何使用的。
 
     - 内嵌沙盒:
@@ -363,7 +369,7 @@ $schema: Dialog
         谁: 吴枫
         说:
           - "`.iloc` 和 `.loc` 还有一个用法：当我们需要访问某个特定单元格的时候，我们可以直接通过 `.iloc` 和 `.loc` 选择而不需要先选择行之后再选择列。（其实 pandas 官方文档中不推荐「先选择行/列再选择行/列」这种“链条式”索引的方式，尤其是在修改 DataFrame 中的数据的时候）"
-          - "这种用法的格式是`.iloc[(行的位置, 列的位置)]` `.loc[(行的名字, 列的名字)]`，就像这样："
+          - 这种用法的格式是<span style="background-color:LightSkyBlue">.iloc[(行的位置, 列的位置)]</span> <span style="background-color:LightSkyBlue">.loc[(行的名字, 列的名字)]</span>，就像这样：
 
     - 内嵌沙盒:
          类型: app-jupyter
@@ -439,7 +445,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 现在，我们已经知道如何访问某个 DataFrame 中的行/列/单元格；上面提到的 `.loc` 和 `.iloc` 也可用于修改 DaaFrame 中的数据，就像这样：
+          - 现在，我们已经知道如何访问某个 <strong><font color=RoyalBlue>DataFrame</strong></font> 中的行/列/单元格；上面提到的 `.loc` 和 `.iloc` 也可用于修改 DaaFrame 中的数据，就像这样：
     - 内嵌沙盒:
          类型: app-jupyter
          代码片段: |
@@ -465,7 +471,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 给 DataFrame 增加列的方式，常用的有两种。第一种是直接赋值，就像这样：
+          - 给 <strong><font color=RoyalBlue>DataFrame</strong></font> 增加列的方式，常用的有两种。第一种是直接赋值，就像这样：
 
     - 内嵌沙盒:
          类型: app-jupyter
@@ -489,7 +495,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 这样新增的列，固定出现在 DataFrame 的最右边。
+          - 这样新增的列，固定出现在 <strong><font color=RoyalBlue>DataFrame</strong></font> 的<span style="background-color:LightSkyBlue">最右边。</span>
           - 另外一种方式则是使用 `.insert` 方法插入新的列，调用方式是 `.insert(插入的列的位置, 列的名字, 该列的数据)`。插入之后，新的列的位置（以 0 开始）就在 `insert` 时选定的位置。
 
     - 内嵌沙盒:
@@ -507,7 +513,7 @@ $schema: Dialog
 
           # 我们计划给上面的 countries 在 continent 和 capital 中间插一个 population 列。
           # 这个列会是结果的第三列，因此位置是 2。
-          # 同样地，insert 会直接修改 DataFrame。
+          # 同样地，insert 会直接修改 <strong><font color=RoyalBlue>DataFrame</strong></font>。
           countries.insert(2, 'population', [61399000, 75967000, 39244, 380200, 10380491, 5496000, 2424200])
           print(countries)
 
@@ -542,8 +548,8 @@ $schema: Dialog
     - 发言:
         谁: 吴枫
         说:
-          - 上面我们已经学过如何从某个 DataFrame 中提取出想要的列；相对应地，我们也可以删掉某个 DataFrame 中我们不想要的列。删除列，需要用到 DataFrame 的 `drop` 方法，格式是 `.drop(axis=1, columns=列的名字)`。这个 `columns` 参数可以传一个列表；这样就是删除掉所有列表中所指示的列。
-          - 你可能会想问这个 `axis` 是干嘛的；简单点说，这个参数是用来指定是删除列还是删除**行**。对，这个方法同时也支持从 DataFrame 中删去不需要的行，这么做的格式是`.drop(axis=0, index=行的编号)`。
+          - 上面我们已经学过如何从某个 <strong><font color=RoyalBlue>DataFrame</strong></font> 中提取出想要的列；相对应地，我们也可以删掉某个 <strong><font color=RoyalBlue>DataFrame</strong></font> 中我们不想要的列。删除列，需要用到 <strong><font color=RoyalBlue>DataFrame</strong></font> 的 `drop` 方法，格式是 `.drop(axis=1, columns=列的名字)`。这个 `columns` 参数可以传一个列表；这样就是删除掉所有列表中所指示的列。
+          - 你可能会想问这个 `axis` 是干嘛的；简单点说，这个参数是用来指定是删除列还是删除**行**。对，这个方法同时也支持从 <strong><font color=RoyalBlue>DataFrame</strong></font> 中删去不需要的行，这么做的格式是`.drop(axis=0, index=行的编号)`。
 
     - 内嵌沙盒:
          类型: app-jupyter
@@ -558,7 +564,7 @@ $schema: Dialog
           countries = pd.DataFrame(dataset)
           print(countries)
 
-          # 对了：drop 方法不会改变原来的 DataFrame。
+          # 对了：drop 方法不会改变原来的 <strong><font color=RoyalBlue>DataFrame</strong></font>。
           countries_no_capital = countries.drop(axis=1, columns='capital')
           print(countries_no_capital)
 
@@ -597,8 +603,8 @@ $schema: Dialog
           audi_cars = pd.DataFrame({
               'model': ['Audi A1', 'Audi A6', 'Audi A4', 'Audi A3','Audi A1'],
               'year': [2017, 2016, 2017, 2019, 2016],
-              'fueltype': ['petrol', 'diesel', 'diesel', 'petrol', 'petrol']
-              'price': [12500, 16500, 16800, 17300, 13900],
+              'fueltype': ['petrol', 'diesel', 'diesel', 'petrol', 'petrol'],
+              'price': [12500, 16500, 16800, 17300, 13900]
           })
 
           # 现在，假设我不再需要：
@@ -616,11 +622,19 @@ $schema: Dialog
         说:
           - 让我们来回顾一下这次课程中讲过的内容：
           - |
-            + 如何直接从 Python 内的值构造 pandas 的 Series 和 DataFrame
+            + 如何直接从 Python 内的值构造 pandas 的 Series 和 <strong><font color=RoyalBlue>DataFrame</strong></font>
             + 如何获取特定的行/列
             + 如何删除特定的行/列
-            + 如何修改某个 DataFrame 或 Series 的任意单元格中的数据
-          - 这些知识（加上我们的 Python 知识）在理论上而言已经足够我们进行任意的数据分析任务了！但是到现在为止，我们只是学习了怎么使用 pandas 操作数据，还没有提到如何将数据加载进 Python 以及从 Python 导出数据。没有关系—— pandas 已经提供了相关的功能，我们将在下一节课就会对它们进行讲解。
+            + 如何修改某个 <strong><font color=RoyalBlue>DataFrame</strong></font> 或 Series 的任意单元格中的数据
+          
+    - 图片:
+        地址: https://res.pandateacher.com/TG14JNYJ1679303858021.png        
+    - 发言:
+        谁: 吴枫
+        说:
+            
+          - 这些知识（加上我们的 Python 知识）在理论上而言已经足够我们进行任意的数据分析任务了！但是到现在为止，我们只是学习了怎么使用 pandas 操作数据，还没有提到如何将数据加载进 Python 以及从 Python 导出数据。
+          - 没有关系—— pandas 已经提供了相关的功能，我们将在下一节课就会对它们进行讲解。
 
     - 完课:
     - 结束: 
