@@ -1,15 +1,16 @@
 {
-    "name": "introduction-to-pandas-part1",
-    "description": "",
-    "version": "0.0.1",
-    "output": "out",
-    "input": "src",
-    "main": "main",
-    "schema": {
-        "url": "https://cleword.cn/modelling/surfer/schema"
-    },
-    "system": {
-        "name": "Surfer",
-        "url": "https://cleword.cn/client/surfer/#/system"
-    }
+  "name": "初识 Pandas",
+  "description": "先来了解一下 pandas 的基本知识，为后续学习打好基础！",
+  "version": "0.0.1",
+  "main": "main",
+  "input": "src",
+  "output": "out",
+  "schema": {
+    "url": "https://cleword.cn/modelling/surfer/schema"
+  },
+  "system": {
+    "name": "Surfer",
+    "url": "https://cleword.cn/client/surfer/#/system"
+  },
+  "cover": "https://static.cleword.cn/uploads/5895f0c1/F0NTRKglzeydXAzTrHHZA.webp.png"
 }
